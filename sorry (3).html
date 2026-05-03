@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আমি দুঃখিত 💔</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --wine: #6b1a2a;
+    --rose: #a83248;
+    --blush: #f2d4da;
+    --petal: #fdf0f3;
+    --ink: #1e0a10;
+    --muted: #8a4558;
+    --gold: #c9944a;
+    --white: #fffbfc;
+  }
+
+  body {
+    background: var(--petal);
+    font-family: 'Hind Siliguri', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.18;
+    animation: drift ease-in-out infinite;
+  }
+  .blob1 { width: 500px; height: 500px; background: #c0394a; top: -100px; left: -100px; animation-duration: 18s; }
+  .blob2 { width: 400px; height: 400px; background: #8b2252; bottom: -80px; right: -80px; animation-duration: 22s; animation-delay: -7s; }
+  .blob3 { width: 300px; height: 300px; background: #e8a070; top: 40%; left: 40%; animation-duration: 15s; animation-delay: -3s; }
+  @keyframes drift {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-40px) scale(1.05); }
+    66% { transform: translate(-20px,20px) scale(0.97); }
+  }
+
+  .petal-rain { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .fp { position: absolute; top: -30px; opacity: 0; animation: fpfall linear infinite; }
+  @keyframes fpfall {
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(105vh) rotate(400deg) translateX(60px); }
+  }
+
+  .page {
+    position: relative; z-index: 1;
+    max-width: 640px; margin: 0 auto;
+    padding: 56px 20px 80px;
+  }
+
+  .hero { text-align: center; margin-bottom: 48px; }
+  .broken-heart {
+    font-size: 4.5rem; display: block; margin-bottom: 20px;
+    filter: drop-shadow(0 6px 20px rgba(168,50,72,0.4));
+    opacity: 0;
+    animation: throb 2.5s ease-in-out infinite, fadeIn 0.8s 0.2s forwards;
+  }
+  @keyframes throb {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.1); }
+    70% { transform: scale(1.05); }
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .hero-title {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: clamp(1.9rem, 6vw, 3rem);
+    font-weight: 700; color: var(--wine); line-height: 1.3;
+    opacity: 0; animation: slideUp 0.9s 0.4s forwards;
+    text-shadow: 0 2px 16px rgba(107,26,42,0.15);
+  }
+  .hero-sub {
+    margin-top: 10px; font-size: 1rem; color: var(--muted);
+    font-weight: 300; letter-spacing: 0.04em;
+    opacity: 0; animation: slideUp 0.9s 0.6s forwards;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .letter {
+    background: var(--white); border-radius: 20px; padding: 40px 36px;
+    box-shadow: 0 2px 4px rgba(107,26,42,0.06), 0 16px 48px rgba(107,26,42,0.12);
+    border-top: 4px solid var(--rose); margin-bottom: 32px;
+    opacity: 0; animation: slideUp 0.9s 0.8s forwards; position: relative;
+  }
+  .letter::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 0 0 20px 20px;
+  }
+  .letter-date { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 22px; opacity: 0.7; }
+  .letter-body { font-family: 'Noto Serif Bengali', serif; font-size: 1.08rem; line-height: 2.1; color: var(--ink); }
+  .letter-body p { margin-bottom: 18px; }
+  .letter-body p:last-of-type { margin-bottom: 0; }
+  em { color: var(--rose); font-style: normal; font-weight: 600; }
+  .letter-sign { margin-top: 28px; padding-top: 20px; border-top: 1px dashed rgba(107,26,42,0.15); text-align: right; font-family: 'Noto Serif Bengali', serif; font-size: 1.1rem; color: var(--gold); }
+
+  .feelings {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-bottom: 32px; opacity: 0; animation: slideUp 0.9s 1s forwards;
+  }
+  .feel-card {
+    background: var(--white); border-radius: 16px; padding: 18px 16px; text-align: center;
+    border: 1px solid rgba(107,26,42,0.1); box-shadow: 0 4px 16px rgba(107,26,42,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .feel-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(107,26,42,0.15); }
+  .feel-icon { font-size: 2rem; display: block; margin-bottom: 8px; }
+  .feel-text { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+
+  .promise-box {
+    background: linear-gradient(135deg, var(--wine), var(--rose));
+    border-radius: 20px; padding: 32px 28px; color: white; margin-bottom: 32px;
+    opacity: 0; animation: slideUp 0.9s 1.15s forwards;
+    box-shadow: 0 8px 32px rgba(107,26,42,0.3);
+  }
+  .promise-box h3 { font-family: 'Noto Serif Bengali', serif; font-size: 1.2rem; margin-bottom: 20px; opacity: 0.9; text-align: center; }
+  .promise-list { list-style: none; }
+  .promise-list li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 0.98rem; line-height: 1.6; }
+  .promise-list li:last-child { border-bottom: none; }
+  .promise-list li::before { content: '✦'; color: var(--gold); font-size: 0.8rem; flex-shrink: 0; }
+
+  .cta { text-align: center; opacity: 0; animation: slideUp 0.9s 1.3s forwards; }
+  .forgive-btn {
+    background: white; color: var(--wine); border: 2.5px solid var(--rose);
+    border-radius: 50px; padding: 16px 48px;
+    font-family: 'Hind Siliguri', sans-serif; font-size: 1.08rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 20px rgba(107,26,42,0.15);
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .forgive-btn:hover { background: var(--wine); color: white; transform: scale(1.04); box-shadow: 0 10px 36px rgba(107,26,42,0.35); }
+
+  /* Response Overlay - Step 1 */
+  .response-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(30,10,16,0.6); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .response-overlay.show { display: flex; }
+  .response-card {
+    background: var(--white); border-radius: 24px; padding: 48px 36px;
+    max-width: 420px; width: 100%; text-align: center;
+    box-shadow: 0 24px 80px rgba(107,26,42,0.3);
+    animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.7); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .response-emoji { font-size: 4rem; display: block; margin-bottom: 20px; animation: throb 1.8s ease-in-out infinite; }
+  .response-title { font-family: 'Noto Serif Bengali', serif; font-size: 1.6rem; color: var(--wine); margin-bottom: 14px; }
+  .response-msg { font-size: 1rem; color: var(--muted); line-height: 1.9; margin-bottom: 28px; }
+  .close-btn {
+    background: linear-gradient(135deg, var(--wine), var(--rose)); color: white; border: none;
+    border-radius: 50px; padding: 12px 36px; font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem; font-weight: 600; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(107,26,42,0.3); transition: transform 0.2s;
+  }
+  .close-btn:hover { transform: scale(1.05); }
+
+  /* RAT OVERLAY - Step 2 */
+  .rat-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .rat-overlay.show { display: flex; }
+  .rat-card {
+    background: #fff; border-radius: 24px; padding: 40px 32px;
+    max-width: 380px; width: 100%; text-align: center;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
+    border: 3px solid #222;
+  }
+  .rat-emoji {
+    font-size: 6rem; display: block; margin-bottom: 10px;
+    animation: ratShake 0.4s ease-in-out infinite;
+  }
+  @keyframes ratShake {
+    0%, 100% { transform: rotate(-5deg); }
+    50%       { transform: rotate(5deg); }
+  }
+  .rat-title {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1.9rem; font-weight: 700;
+    color: #111; margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .rat-sub { font-size: 1rem; color: #555; margin-bottom: 24px; }
+  .rat-close {
+    background: #111; color: white; border: none;
+    border-radius: 50px; padding: 12px 32px;
+    font-family: 'Hind Siliguri', sans-serif; font-size: 1rem;
+    font-weight: 600; cursor: pointer; transition: background 0.2s;
+  }
+  .rat-close:hover { background: #333; }
+
+  .burst { position: fixed; pointer-events: none; z-index: 300; }
+  .burst span { position: absolute; font-size: 1.5rem; animation: burst-fly 1s ease-out forwards; }
+  @keyframes burst-fly {
+    0%   { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+  }
+
+  .footer { text-align: center; margin-top: 48px; font-size: 0.82rem; color: var(--muted); opacity: 0.5; }
+
+  @media (max-width: 480px) {
+    .letter { padding: 28px 20px; }
+    .promise-box { padding: 24px 20px; }
+    .response-card { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+<div class="petal-rain" id="petalRain"></div>
+
+<div class="page">
+
+  <div class="hero">
+    <span class="broken-heart">💔</span>
+    <h1 class="hero-title">তোমাকে কষ্ট দিয়েছি,<br>সেটা আমার সবচেয়ে বড় ভুল</h1>
+    <p class="hero-sub">একটু মন দিয়ে পড়বে? শুধু তোমার জন্য লেখা।</p>
+  </div>
+
+  <div class="letter">
+    <div class="letter-date">আজকের দিনে, মন থেকে</div>
+    <div class="letter-body">
+      <p>তুমি যখন রাগ করে মুখ ফিরিয়ে নাও, তখন বুকের ভেতর একটা চাপ লাগে যেটা আমি ভাষায় বলতে পারি না। <em>সেই অনুভূতিটাই বলছে — আমি ভুল করেছিলাম।</em></p>
+      <p>হয়তো সেই মুহূর্তে বুঝিনি। হয়তো নিজেকে সঠিক ভেবেছিলাম। কিন্তু এখন, শান্ত মাথায় ভাবলে বুঝি — <em>তোমার মনে যে আঘাত লেগেছে, সেটার দায় আমার।</em></p>
+      <p>তুমি আমার কাছে অনেক গুরুত্বপূর্ণ একজন মানুষ। <em>তোমার সাথে এই দূরত্বটা আমি সহ্য করতে পারছি না।</em></p>
+      <p>ক্ষমা চাওয়াটা সহজ কথা না। কিন্তু তোমার সামনে আমি সব নামিয়ে রাখতে পারি। আমি দুঃখিত — <em>সত্যি, মন থেকে দুঃখিত।</em></p>
+    </div>
+    <div class="letter-sign">— সবসময়ের জন্য 🌹</div>
+  </div>
+
+  <div class="feelings">
+    <div class="feel-card">
+      <span class="feel-icon">😔</span>
+      <div class="feel-text">তোমার কষ্ট দেখে আমিও কষ্টে আছি</div>
+    </div>
+    <div class="feel-card">
+      <span class="feel-icon">🥺</span>
+      <div class="feel-text">তোমার হাসিটা আবার দেখতে চাই</div>
+    </div>
+    <div class="feel-card">
+      <span class="feel-icon">💭</span>
+      <div class="feel-text">প্রতিটা মুহূর্তে তোমার কথাই মনে আসছে</div>
+    </div>
+    <div class="feel-card">
+      <span class="feel-icon">🤍</span>
+      <div class="feel-text">আমাদের সম্পর্কটা আমার কাছে অনেক দামি</div>
+    </div>
+  </div>
+
+  <div class="promise-box">
+    <h3>✦ তোমার কাছে আমার কথা ✦</h3>
+    <ul class="promise-list">
+      <li>তোমার কথাকে আরো গুরুত্ব দেব, ছোট করব না</li>
+      <li>রাগের মাথায় কোনো সিদ্ধান্ত নেব না</li>
+      <li>যা মনে আসবে খুলে বলব, ভেতরে রাখব না</li>
+      <li>তোমাকে সম্মান দেব — সবসময়</li>
+      <li>এই ভুল আর হবে না — এটাই আমার প্রতিশ্রুতি</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <button class="forgive-btn" onclick="onForgive(event)">
+      💕 ক্ষমা করে দিলাম
+    </button>
+    <p style="margin-top:14px; font-size:0.88rem; color:var(--muted); opacity:0.7;">
+      একটা ক্লিকেই সব ঠিক হয়ে যাবে 🌸
+    </p>
+  </div>
+
+  <p class="footer">আন্তরিকভাবে পাঠানো হয়েছে 💌</p>
+</div>
+
+<!-- Step 1: Thank you overlay -->
+<div class="response-overlay" id="responseOverlay">
+  <div class="response-card">
+    <span class="response-emoji">🥹</span>
+    <h2 class="response-title">ধন্যবাদ</h2>
+    <p class="response-msg">
+      তোমার মাফটা আমার কাছে অনেক বড়।<br><br>
+      <strong>এবার নতুন করে শুরু করা যাক।</strong><br><br>
+      🌷
+    </p>
+    <button class="close-btn" onclick="showRat()">হ্যাঁ, নতুন করে শুরু 💞</button>
+  </div>
+</div>
+
+<!-- Step 2: RAT surprise -->
+<div class="rat-overlay" id="ratOverlay">
+  <div class="rat-card">
+    <span class="rat-emoji">🐀</span>
+    <h2 class="rat-title">তারকাটা বাচ্চা ইঁদুর! 😂</h2>
+    <p class="rat-sub">ক্ষমা করলেই হয় না, ভুলব না কিন্তু! 🐭</p>
+    <button class="rat-close" onclick="document.getElementById('ratOverlay').classList.remove('show')">😤 ঠিক আছে বাবা!</button>
+  </div>
+</div>
+
+<script>
+  // Petals
+  const symbols = ['🌸','🌺','🥀','💗','✨','🌹','💫'];
+  const rain = document.getElementById('petalRain');
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'fp';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (0.8 + Math.random()) + 'rem';
+    el.style.animationDuration = (6 + Math.random() * 10) + 's';
+    el.style.animationDelay = (Math.random() * 8) + 's';
+    rain.appendChild(el);
+  }
+
+  function onForgive(e) {
+    const burst = document.createElement('div');
+    burst.className = 'burst';
+    burst.style.left = e.clientX + 'px';
+    burst.style.top  = e.clientY + 'px';
+    document.body.appendChild(burst);
+    const emos = ['💕','💗','💖','🌸','✨'];
+    for (let i = 0; i < 10; i++) {
+      const s = document.createElement('span');
+      s.textContent = emos[Math.floor(Math.random() * emos.length)];
+      const angle = (Math.random() * 360) * Math.PI / 180;
+      const dist = 60 + Math.random() * 80;
+      s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      s.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      s.style.animationDelay = (Math.random() * 0.2) + 's';
+      burst.appendChild(s);
+    }
+    setTimeout(() => burst.remove(), 1200);
+    setTimeout(() => {
+      document.getElementById('responseOverlay').classList.add('show');
+    }, 400);
+  }
+
+  function showRat() {
+    document.getElementById('responseOverlay').classList.remove('show');
+    setTimeout(() => {
+      document.getElementById('ratOverlay').classList.add('show');
+    }, 200);
+  }
+</script>
+</body>
+</html>
